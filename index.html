@@ -6,11 +6,15 @@
 <title>Shabroz Khan Baloch | Bioinformatician in London</title>
 <meta name="description" content="Shabroz Khan Baloch is a bioinformatician in London. MSc Bioinformatics with Distinction. RNA-seq, bacterial genome assembly and multi-omics, in R, Python and Bash. He checks results by rebuilding them from raw sequencing reads.">
 <meta name="author" content="Shabroz Khan Baloch">
+<meta name="theme-color" content="#0b1416">
 <link rel="canonical" href="https://shabrozkhanbaloch.github.io/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Shabroz Khan Baloch | Bioinformatician in London">
 <meta property="og:description" content="RNA-seq, genome assembly and multi-omics. MSc Bioinformatics with Distinction. I check a result by rebuilding it.">
 <meta property="og:url" content="https://shabrozkhanbaloch.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -38,131 +42,332 @@
 </script>
 <style>
   :root {
-    --bg: #fbfaf7; --text: #1d2327; --muted: #5b6770; --line: #dedad2;
-    --accent: #0b6e69; --card: #ffffff; --chip: #eef3f2;
+    --ink: #0b1416; --ink-2: #111d20; --paper: #f6f3ec; --text: #17211f; --muted: #5d6b68;
+    --line: #dcd6c8; --card: #fffdf8; --teal: #0e8f86; --teal-soft: #d9efec; --amber: #e0962a;
+    --hero-text: #eef4f2; --hero-muted: #9fb3af; --a: #5fd4c6; --c: #f0b84f; --g: #f07d6a; --t: #8fa8ff;
+    --display: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   }
   @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #14181a; --text: #e8ebec; --muted: #a3adb3; --line: #2c3438;
-      --accent: #5fc9c1; --card: #1b2023; --chip: #20292c;
-    }
+    :root { --paper: #0f1719; --text: #e6ecea; --muted: #98a8a4; --line: #263336; --card: #151f22; --teal: #5fd4c6; --teal-soft: #17302f; }
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--text); font: 17px/1.62 var(--sans); }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; overflow: hidden; background: radial-gradient(1200px 600px at 85% -10%, #17403f 0%, transparent 60%), var(--ink); color: var(--hero-text); }
+  .reads { position: absolute; inset: 0; opacity: .22; font: 500 15px/2.1 var(--mono); letter-spacing: .34em; white-space: nowrap; pointer-events: none; user-select: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%, #000 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 45%, #000 100%); }
+  .reads div { animation: drift 70s linear infinite; will-change: transform; }
+  .reads div:nth-child(even) { animation-duration: 95s; animation-direction: reverse; }
+  .reads div:nth-child(3n) { animation-duration: 120s; }
+  .reads b { font-weight: 500; }
+  .reads .A { color: var(--a); } .reads .C { color: var(--c); } .reads .G { color: var(--g); } .reads .T { color: var(--t); }
+  @keyframes drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .hero .wrap { position: relative; padding-top: 34px; padding-bottom: 96px; }
+  nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; font: 500 14px var(--mono); color: var(--hero-muted); }
+  nav .mark { color: var(--hero-text); letter-spacing: .04em; }
+  nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+  nav a { text-decoration: none; }
+  nav a:hover { color: var(--a); }
+  .kicker { margin: 92px 0 18px; font: 500 14px var(--mono); color: var(--a); letter-spacing: .12em; text-transform: uppercase; }
+  h1 { margin: 0; font: 700 clamp(2.7rem, 7.4vw, 5.6rem)/1.02 var(--display); letter-spacing: -.02em; }
+  h1 em { font-style: italic; color: var(--a); font-weight: 500; white-space: nowrap; }
+  .sub { max-width: 640px; margin: 26px 0 0; font-size: 1.2rem; line-height: 1.55; color: var(--hero-muted); }
+  .sub strong { color: var(--hero-text); font-weight: 500; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px; border-radius: 999px; text-decoration: none; font: 600 15px var(--sans); transition: transform .15s ease, background .15s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { background: var(--a); color: #062321; }
+  .btn.ghost { border: 1px solid #35504d; color: var(--hero-text); }
+  .btn.ghost:hover { background: #142a2a; }
+  .term { margin-top: 56px; max-width: 560px; border: 1px solid #27403e; border-radius: 12px; background: #0a1113cc; font: 400 14px/1.75 var(--mono); color: #b9cbc7; backdrop-filter: blur(3px); }
+  .term .bar { display: flex; gap: 7px; padding: 11px 14px; border-bottom: 1px solid #1d3230; }
+  .term .bar i { width: 10px; height: 10px; border-radius: 50%; background: #2c4543; }
+  .term pre { margin: 0; padding: 14px 16px 16px; white-space: pre; overflow-x: auto; font: inherit; }
+  .term .p { color: var(--a); } .term .ok { color: var(--c); } .term .dim { color: #6f8682; }
+
+  /* ---------- numbers ---------- */
+  .numbers { margin-top: -54px; position: relative; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .num { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 20px 20px; box-shadow: 0 12px 30px -18px rgba(0,0,0,.35); }
+  .num b { display: block; font: 700 2.5rem/1 var(--display); color: var(--teal); letter-spacing: -.02em; }
+  .num b small { font: 500 1.05rem var(--sans); color: var(--muted); letter-spacing: 0; }
+  .num > span { display: block; margin-top: 10px; font-size: .93rem; line-height: 1.4; color: var(--muted); }
+
+  /* ---------- sections ---------- */
+  section { padding: 84px 0 0; }
+  .label { font: 500 13px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--teal); margin: 0 0 10px; }
+  h2 { margin: 0 0 34px; font: 700 clamp(1.9rem, 4vw, 2.7rem)/1.12 var(--display); letter-spacing: -.015em; max-width: 720px; }
+  .work { display: grid; gap: 18px; }
+  .proj { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 30px; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .proj:hover { transform: translateY(-3px); border-color: var(--teal); box-shadow: 0 22px 44px -28px rgba(14,143,134,.55); }
+  .proj h3 { margin: 0 0 6px; font: 700 1.5rem/1.2 var(--display); letter-spacing: -.01em; }
+  .tags { margin: 0 0 14px; font: 400 13px var(--mono); color: var(--muted); }
+  .proj p { margin: 0 0 12px; }
+  .proj .go { display: inline-flex; gap: 8px; font: 600 15px var(--sans); color: var(--teal); text-decoration: none; }
+  .proj .go:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .fig { background: var(--teal-soft); border-radius: 14px; padding: 20px; min-height: 190px; display: flex; flex-direction: column; justify-content: center; }
+  .fig .cap { margin-top: 12px; font: 400 12.5px/1.45 var(--mono); color: var(--muted); }
+  .dots { display: grid; grid-template-columns: repeat(13, 1fr); gap: 6px; }
+  .dots i { aspect-ratio: 1; border-radius: 50%; background: var(--teal); opacity: 0; transform: scale(.3); transition: opacity .35s ease, transform .35s ease; }
+  .dots i.miss { background: transparent; border: 2px solid var(--amber); }
+  .in .dots i { opacity: 1; transform: none; }
+  .bars { display: grid; gap: 12px; }
+  .bar { display: grid; grid-template-columns: 96px 1fr 52px; gap: 10px; align-items: center; font: 400 13px var(--mono); }
+  .bar .track { height: 14px; border-radius: 7px; background: rgba(127,127,127,.18); overflow: hidden; }
+  .bar .fill { height: 100%; width: 0; border-radius: 7px; background: var(--teal); transition: width 1s cubic-bezier(.2,.7,.2,1); }
+  .bar.low .fill { background: var(--amber); }
+  .in .bar .fill { width: var(--w); }
+  .steps { display: flex; flex-wrap: wrap; gap: 8px 6px; align-items: center; font: 500 13px var(--mono); }
+  .steps span { padding: 7px 11px; border-radius: 8px; background: var(--card); border: 1px solid var(--line); }
+  .steps em { font-style: normal; color: var(--teal); }
+  svg.spark { width: 100%; height: auto; display: block; }
+  .spark path.l { fill: none; stroke: var(--teal); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 900; stroke-dashoffset: 900; transition: stroke-dashoffset 1.6s ease; }
+  .in .spark path.l { stroke-dashoffset: 0; }
+  .spark circle { fill: var(--amber); }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; }
+  .chips li { padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: .93rem; }
+  .chips.k li { background: var(--teal-soft); border-color: transparent; font-weight: 500; }
+  h4 { margin: 0 0 10px; font: 500 13px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .time { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 2px solid var(--line); }
+  .time li { position: relative; padding: 0 0 26px; }
+  .time li::before { content: ""; position: absolute; left: -29px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 3px solid var(--teal); }
+  .time b { display: block; font: 700 1.12rem/1.3 var(--display); }
+  .time span { color: var(--muted); font-size: .96rem; }
+  .time .yr { font: 500 13px var(--mono); color: var(--teal); }
+
+  .end { margin-top: 96px; background: var(--ink); color: var(--hero-text); }
+  .end .wrap { padding-top: 76px; padding-bottom: 84px; }
+  .end h2 { color: var(--hero-text); margin-bottom: 16px; }
+  .end p { max-width: 620px; color: var(--hero-muted); font-size: 1.12rem; margin: 0 0 28px; }
+  .foot { margin-top: 56px; font: 400 13px var(--mono); color: #6f8682; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 860px) {
+    .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .proj { grid-template-columns: 1fr; padding: 24px; }
+    .two { grid-template-columns: 1fr; gap: 34px; }
+    nav ul { display: none; }
+    .kicker { margin-top: 64px; }
   }
-  main { max-width: 760px; margin: 0 auto; padding: 56px 20px 72px; }
-  a { color: var(--accent); text-underline-offset: 3px; }
-  a:hover { text-decoration-thickness: 2px; }
-  h1 { font-size: 2.3rem; line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.01em; }
-  .role { font-size: 1.1rem; color: var(--muted); margin: 0 0 4px; }
-  .where { color: var(--muted); margin: 0 0 28px; }
-  .lead {
-    font-size: 1.3rem; line-height: 1.45; margin: 0 0 28px; padding-left: 16px;
-    border-left: 4px solid var(--accent);
+  @media (max-width: 460px) { .wrap { padding: 0 18px; } .num { padding: 18px 14px 16px; } .num b { font-size: 1.55rem; } .num b small { font-size: .9rem; } .bar { grid-template-columns: 78px 1fr 46px; } .term { font-size: 12.5px; } .sub { font-size: 1.08rem; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reads div { animation: none; }
+    .reveal, .dots i, .bar .fill, .spark path.l, .btn, .proj { transition: none; }
+    .reveal { opacity: 1; transform: none; } .dots i { opacity: 1; transform: none; } .bar .fill { width: var(--w); } .spark path.l { stroke-dashoffset: 0; }
   }
-  h2 {
-    font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted);
-    margin: 48px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
-  }
-  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
-  .facts li { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
-  .facts strong { display: block; font-size: 1.45rem; line-height: 1.2; color: var(--accent); }
-  .facts span { display: block; font-size: 0.92rem; color: var(--muted); margin-top: 4px; }
-  article { margin: 0 0 28px; }
-  article h3 { font-size: 1.15rem; margin: 0 0 2px; line-height: 1.3; }
-  .meta { font-size: 0.92rem; color: var(--muted); margin: 0 0 8px; }
-  article p { margin: 0 0 8px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .chips li { background: var(--chip); border-radius: 999px; padding: 4px 12px; font-size: 0.92rem; }
-  dl { margin: 0; }
-  dt { font-weight: 650; margin-top: 14px; }
-  dt:first-child { margin-top: 0; }
-  dd { margin: 0; color: var(--muted); }
-  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
-  @media (max-width: 480px) { main { padding: 36px 16px 56px; } h1 { font-size: 1.9rem; } .lead { font-size: 1.15rem; } }
 </style>
 </head>
 <body>
-<main>
 
-<header>
-  <h1>Shabroz Khan Baloch</h1>
-  <p class="role">Bioinformatician. RNA-seq, genome assembly and multi-omics, in R, Python and Bash.</p>
-  <p class="where">London, England · <a href="https://github.com/shabrozkhanbaloch">github.com/shabrozkhanbaloch</a></p>
-  <p class="lead">I check a result by rebuilding it. I take published studies back to their raw sequencing reads and run the analysis again, and I write every pipeline so that someone else can do the same.</p>
+<header class="hero">
+  <div class="reads" aria-hidden="true" id="reads"></div>
+  <div class="wrap">
+    <nav aria-label="Sections">
+      <span class="mark">shabroz.baloch</span>
+      <ul>
+        <li><a href="#work">work</a></li>
+        <li><a href="#tools">tools</a></li>
+        <li><a href="#path">path</a></li>
+        <li><a href="https://github.com/shabrozkhanbaloch">github</a></li>
+      </ul>
+    </nav>
+
+    <p class="kicker">Bioinformatician · London</p>
+    <h1>Shabroz Khan Baloch.<br>I check a result by <em>rebuilding it.</em></h1>
+    <p class="sub">I take published studies back to their <strong>raw sequencing reads</strong> and run the analysis again. Then I write the pipeline so that someone else can do the same. RNA-seq, genome assembly and multi-omics, in R, Python and Bash.</p>
+    <div class="cta">
+      <a class="btn primary" href="#work">See the work <span aria-hidden="true">↓</span></a>
+      <a class="btn ghost" href="https://github.com/shabrozkhanbaloch">github.com/shabrozkhanbaloch</a>
+    </div>
+
+    <div class="term" aria-label="Result of rerunning a published RNA-seq study">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+<pre><span class="p">#</span> a published RNA-seq study, rerun
+  genes in the paper     62
+  genes reproduced       <span class="ok">52</span>
+  fold-change match      <span class="ok">r = 0.94</span></pre>
+    </div>
+  </div>
 </header>
 
-<section aria-labelledby="glance">
-  <h2 id="glance">At a glance</h2>
-  <ul class="facts">
-    <li><strong>Distinction</strong><span>MSc Bioinformatics, University of West London, 2026</span></li>
-    <li><strong>First Class</strong><span>BSc (Hons) Computing, Arden University, 2024</span></li>
-    <li><strong>52 of 62</strong><span>genes reproduced from a published RNA-seq study</span></li>
-    <li><strong>440 patients</strong><span>and three outside cohorts in my lung cancer analysis</span></li>
-  </ul>
+<main>
+
+<div class="wrap numbers">
+  <div class="grid4">
+    <div class="num reveal"><b>Distinction</b><span>MSc Bioinformatics, University of West London, 2026</span></div>
+    <div class="num reveal"><b>First Class</b><span>BSc (Hons) Computing, Arden University, London, 2024</span></div>
+    <div class="num reveal"><b>52<small> of 62</small></b><span>genes reproduced from a published RNA-seq study</span></div>
+    <div class="num reveal"><b>440</b><span>patients and three outside cohorts in my lung cancer analysis</span></div>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <p class="label">Selected work</p>
+    <h2>Four pieces of work, each with the number that matters.</h2>
+
+    <div class="work">
+
+      <article class="proj reveal">
+        <div>
+          <h3>Does molecular data improve a lung cancer prognosis?</h3>
+          <p class="tags">Multi-omics · TCGA-LUAD · Python, R · 2026</p>
+          <p>440 patients, four kinds of data, three ways of combining them, three outside cohorts. The plan was fixed in one file before anything was run.</p>
+          <p>More molecular data did not beat clinical details alone. <strong>How</strong> it is combined did matter: a shared latent-factor model (MOFA) beat simple concatenation and barely noticed a missing data type.</p>
+          <a class="go" href="https://github.com/shabrozkhanbaloch/luad-multiomics">Code and full report <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="fig" role="img" aria-label="C-index: early fusion 0.575, clinical only 0.598, MOFA 0.611">
+          <div class="bars">
+            <div class="bar low"><span>Early fusion</span><div class="track"><div class="fill" style="--w:46%"></div></div><span>0.575</span></div>
+            <div class="bar"><span>Clinical only</span><div class="track"><div class="fill" style="--w:64%"></div></div><span>0.598</span></div>
+            <div class="bar"><span>MOFA</span><div class="track"><div class="fill" style="--w:76%"></div></div><span>0.611</span></div>
+          </div>
+          <p class="cap">Uno's C-index, progression-free interval. Higher is better; 0.5 is chance. Bars start at 0.52.</p>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <div>
+          <h3>Reproducing a published RNA-seq study from its raw reads</h3>
+          <p class="tags">RNA-seq · bacteria and archaea · Bash, R, Docker · 2026</p>
+          <p>I reran the analysis of Prasse et al. 2017 from the public reads with READemption and DESeq2. 52 of the 62 reported genes came out the same, and the fold changes agreed closely (r = 0.94).</p>
+          <p>It runs from a Docker image, with instructions a non-programmer can follow.</p>
+          <a class="go" href="https://github.com/shabrozkhanbaloch/rnaseq_analysis">Code <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="fig" role="img" aria-label="62 genes: 52 reproduced, 10 not reproduced">
+          <div class="dots" id="dots"></div>
+          <p class="cap">Each dot is one gene from the paper. Filled: reproduced (52). Ring: not reproduced (10).</p>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <div>
+          <h3>A hybrid genome assembly pipeline for bacteria</h3>
+          <p class="tags">Illumina and Oxford Nanopore · Bash, Python · 2025 to 2026</p>
+          <p>Short and long reads go in. An assembled, checked and annotated genome comes out, with its plasmids, antimicrobial resistance genes and prophages listed.</p>
+          <p>Each step is its own script, so a run can be stopped and resumed.</p>
+          <a class="go" href="https://github.com/shabrozkhanbaloch/hybrid_genome_assembly_guide">Code <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="fig" role="img" aria-label="Pipeline steps: read quality control, assembly, quality checks, annotation, plasmids, AMR genes, prophages">
+          <div class="steps">
+            <span>Read QC</span><em>→</em><span>Assembly</span><em>→</em><span>Quality checks</span><em>→</em><span>Annotation</span><em>→</em><span>Plasmids</span><em>→</em><span>AMR genes</span><em>→</em><span>Prophages</span>
+          </div>
+          <p class="cap">Seven stages, one script each.</p>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <div>
+          <h3>A machine learning dashboard, built and deployed</h3>
+          <p class="tags">BSc final project · Python, Streamlit, AWS EC2 · 2024</p>
+          <p>A web dashboard that pulls price data for any stock or cryptocurrency from Yahoo Finance, runs statistics and machine learning models on it, and shows buy and sell signals. A chatbot answers questions from the trained models.</p>
+          <p>Deployed first with Streamlit, then on Amazon Web Services.</p>
+        </div>
+        <div class="fig" role="img" aria-label="An illustrative price line with two marked signals">
+          <svg class="spark" viewBox="0 0 320 110" aria-hidden="true">
+            <path class="l" d="M4 78 L28 70 L46 82 L66 58 L84 64 L104 40 L122 52 L142 46 L160 68 L180 60 L200 34 L220 44 L240 22 L262 36 L284 18 L316 26"/>
+            <circle cx="46" cy="82" r="5"/><circle cx="240" cy="22" r="5"/>
+          </svg>
+          <p class="cap">Illustration only: a price line with a buy and a sell signal marked.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
 </section>
 
-<section aria-labelledby="work">
-  <h2 id="work">Selected work</h2>
-
-  <article>
-    <h3>Does molecular data improve a lung cancer prognosis?</h3>
-    <p class="meta">Multi-omics integration, TCGA-LUAD · Python, R · 2026 · <a href="https://github.com/shabrozkhanbaloch/luad-multiomics">code and report</a></p>
-    <p>An analysis of 440 lung adenocarcinoma patients with four kinds of data (clinical, gene expression, mutation, DNA methylation), three ways of combining them, and three outside cohorts. The plan was fixed in one file before anything was run.</p>
-    <p>Adding molecular data did not beat clinical details alone inside TCGA. How the data is combined did matter: a shared latent-factor model (MOFA) beat simple concatenation by 0.036 in C-index and barely noticed when one data type was missing. The analysis has unit tests and reruns with one command.</p>
-  </article>
-
-  <article>
-    <h3>Reproducing a published RNA-seq study from its raw reads</h3>
-    <p class="meta">RNA-seq of bacteria and archaea · Bash, R, Docker · 2026 · <a href="https://github.com/shabrozkhanbaloch/rnaseq_analysis">code</a></p>
-    <p>I reran the analysis of Prasse et al. 2017 from the public reads with READemption and DESeq2. 52 of the 62 reported genes came out the same, and the fold changes agreed closely (r = 0.94). It runs from a Docker image, with instructions a non-programmer can follow.</p>
-  </article>
-
-  <article>
-    <h3>A hybrid genome assembly pipeline for bacteria</h3>
-    <p class="meta">Illumina and Oxford Nanopore · Bash, Python · 2025 to 2026 · <a href="https://github.com/shabrozkhanbaloch/hybrid_genome_assembly_guide">code</a></p>
-    <p>Takes short and long reads through quality control, hybrid assembly, quality checks, annotation, plasmid reconstruction, and detection of antimicrobial resistance genes and prophages. Each step is its own script, so a run can be stopped and resumed.</p>
-  </article>
-
-  <article>
-    <h3>A machine learning dashboard, built and deployed</h3>
-    <p class="meta">Stock and cryptocurrency analytics · BSc final project · Python, Streamlit, AWS EC2 · 2024</p>
-    <p>A web dashboard that pulls price data for any stock or cryptocurrency from Yahoo Finance, runs statistics and machine learning models on it, and shows buy and sell signals, with a chatbot that answers from the trained models. Deployed first with Streamlit, then on Amazon Web Services.</p>
-  </article>
+<section id="tools">
+  <div class="wrap two">
+    <div>
+      <p class="label">What I work with</p>
+      <h2>From raw reads to a result someone can rerun.</h2>
+    </div>
+    <div class="reveal">
+      <h4>Bioinformatics</h4>
+      <ul class="chips k">
+        <li>RNA sequencing (RNA-seq)</li><li>Differential expression</li><li>Bacterial genome assembly</li><li>Genome annotation</li><li>Multi-omics integration</li><li>Survival analysis</li>
+      </ul>
+      <h4>Languages and tools</h4>
+      <ul class="chips">
+        <li>R</li><li>Python</li><li>Bash</li><li>Linux</li><li>Git</li><li>Docker</li><li>conda</li><li>Streamlit</li><li>AWS EC2</li>
+      </ul>
+      <h4>Methods, packages and data</h4>
+      <ul class="chips">
+        <li>DESeq2</li><li>READemption</li><li>MOFA</li><li>Cox regression</li><li>Unicycler</li><li>Bakta</li><li>TCGA</li><li>GEO</li><li>NCBI SRA</li>
+      </ul>
+    </div>
+  </div>
 </section>
 
-<section aria-labelledby="skills">
-  <h2 id="skills">What I work with</h2>
-  <ul class="chips">
-    <li>RNA sequencing (RNA-seq)</li><li>Differential expression</li><li>Bacterial genome assembly</li>
-    <li>Genome annotation</li><li>Multi-omics integration</li><li>Survival analysis</li>
-    <li>R</li><li>Python</li><li>Bash</li><li>Linux</li><li>Git</li><li>Docker</li><li>conda</li>
-    <li>DESeq2</li><li>READemption</li><li>MOFA</li><li>Cox regression</li><li>Unicycler</li><li>Bakta</li>
-    <li>TCGA</li><li>GEO</li><li>NCBI SRA</li>
-  </ul>
+<section id="path">
+  <div class="wrap two">
+    <div>
+      <p class="label">Path</p>
+      <h2>I came to biology through data.</h2>
+      <p style="color:var(--muted);max-width:420px">A computing diploma in Hackney, a First in Computing, then an MSc in Bioinformatics. The machine learning stayed; the data changed.</p>
+    </div>
+    <ul class="time reveal">
+      <li><span class="yr">2026</span><b>MSc Bioinformatics, Distinction</b><span>University of West London, London. Dissertation: multi-omics survival modelling in lung adenocarcinoma when some data types are missing at prediction time.</span></li>
+      <li><span class="yr">2025 to 2026</span><b>One-year mentored practical programme</b><span>Bioinformatics ka Chilla, Codanics. Daily hands-on work on real sequencing data, alongside the MSc.</span></li>
+      <li><span class="yr">2024</span><b>BSc (Hons) Computing, First Class</b><span>Arden University, London.</span></li>
+      <li><span class="yr">2020</span><b>BTEC Level 5 Higher National Diploma in Computing</b><span>New City College, Hackney, London.</span></li>
+    </ul>
+  </div>
 </section>
-
-<section aria-labelledby="education">
-  <h2 id="education">Education and training</h2>
-  <dl>
-    <dt>MSc Bioinformatics, Distinction</dt>
-    <dd>University of West London, London, 2026. Dissertation: multi-omics survival modelling in lung adenocarcinoma when some data types are missing at prediction time.</dd>
-    <dt>BSc (Hons) Computing, First Class</dt>
-    <dd>Arden University, London, 2024.</dd>
-    <dt>BTEC Level 5 Higher National Diploma in Computing</dt>
-    <dd>New City College, Hackney, London, 2020.</dd>
-    <dt>One-year mentored practical programme in bioinformatics</dt>
-    <dd>Bioinformatics ka Chilla, Codanics, November 2025 to December 2026. Daily hands-on work on real sequencing data, alongside the MSc.</dd>
-  </dl>
-</section>
-
-<footer>
-  <p>I am looking for a role in bioinformatics or computational biology, in London or remote. The quickest way to see how I work is the code: <a href="https://github.com/shabrozkhanbaloch">github.com/shabrozkhanbaloch</a>.</p>
-</footer>
 
 </main>
+
+<footer class="end">
+  <div class="wrap">
+    <p class="label" style="color:var(--a)">Open to work</p>
+    <h2>Looking for a role in bioinformatics or computational biology.</h2>
+    <p>London or remote. If you work with sequencing data and want someone who checks a result twice, the quickest way to see how I work is the code.</p>
+    <a class="btn primary" href="https://github.com/shabrozkhanbaloch">Open my GitHub <span aria-hidden="true">→</span></a>
+    <p class="foot">Shabroz Khan Baloch · London, England</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Drifting rows of nucleotide letters behind the hero. Decoration only.
+  var box = document.getElementById("reads"), letters = "ACGT", seed = 20261127;
+  function rnd() { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
+  var rows = Math.ceil((box.offsetHeight || 700) / 31) + 1, html = "";
+  for (var r = 0; r < rows; r++) {
+    var line = "";
+    for (var i = 0; i < 110; i++) { var ch = letters[Math.floor(rnd() * 4)]; line += '<b class="' + ch + '">' + ch + "</b>"; }
+    html += "<div>" + line + line + "</div>";
+  }
+  box.innerHTML = html;
+
+  // 62 dots: 52 filled, 10 rings.
+  var dots = document.getElementById("dots"), d = "";
+  for (var k = 0; k < 62; k++) d += '<i' + (k >= 52 ? ' class="miss"' : "") + ' style="transition-delay:' + (k * 14) + 'ms"></i>';
+  dots.innerHTML = d;
+
+  var els = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("in");
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.18 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+<noscript><style>.reveal{opacity:1;transform:none}.bar .fill{width:var(--w)}.spark path.l{stroke-dashoffset:0}</style></noscript>
 </body>
 </html>
