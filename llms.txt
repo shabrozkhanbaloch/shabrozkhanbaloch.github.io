@@ -1,42 +1,52 @@
 # Shabroz Khan Baloch
 
-> Shabroz Khan Baloch is a bioinformatician in London. He checks a published result by reproducing it: he takes the study back to its raw sequencing reads and runs the analysis again (a reproduction: the same data, analysed again). He works on RNA-seq, bacterial genome assembly and multi-omics data in R, Python and Bash.
+> Shabroz Khan Baloch is a computational biologist and bioinformatician in London, and works as a bioinformatics consultant. He reproduces published results by recomputing the analysis from the raw sequencing reads. He works on RNA-seq, bacterial genome assembly, multi-omics and gut microbiome data in R, Python and Bash.
 
 - Site: https://shabrozkhanbaloch.github.io/
 - GitHub: https://github.com/shabrozkhanbaloch
 - LinkedIn: https://www.linkedin.com/in/shabroz-khan-baloch
 - ORCID: https://orcid.org/0009-0005-4812-4840
-- Location: London, England. Looking for a role in bioinformatics or computational biology, in London or remote.
-- Last updated: 2026-11-28
+- Location: London, England. Has the right to work in the UK and the EU.
+- Last updated: 2026-12-04
+
+## Services (bioinformatics consulting, by quotation)
+
+- RNA-seq and differential expression.
+- Bacterial genome assembly and annotation.
+- Multi-omics integration with survival analysis.
+- Gut microbiome analysis: microbiota profiling by 16S and 18S amplicon sequencing.
+- Viromics.
+- Reproducibility check: an independent rerun of an existing analysis before it is submitted.
+- Each project ends with a report, figures and code that reruns. Clients in the UK and the EU.
+- To get a quotation: email from the contact section of https://shabrozkhanbaloch.github.io/#contact with the type of data, the number of samples, the question and the deadline. Reply within two working days.
+- Also open to roles in bioinformatics and computational biology in London, remote, or in the EU.
 
 ## Qualifications
 
-- MSc Bioinformatics, Distinction. University of West London, 2026. Dissertation: multi-omics survival modelling in lung adenocarcinoma when some data types are missing at prediction time.
-- BSc (Hons) Computing, First Class. Arden University, London, 2024.
+- MSc Bioinformatics, Distinction. University of West London, 2026. Dissertation on multi-omics survival modelling in lung adenocarcinoma.
+- BSc (Hons) Computing, First Class. Arden University, London, 2024. Final project: a machine learning dashboard, deployed on AWS.
 - Arden Achiever Prize, School of Computing, Arden University, 2024. Listed at https://arden.ac.uk/graduation/graduation-prize-winners
 - BTEC Level 5 Higher National Diploma in Computing. New City College, Hackney, London, 2020.
 - One-year practical programme, Bioinformatics ka Chilla (Codanics), 2025 to 2026, alongside the MSc.
 
-## Six pieces of work: the two reproductions first
+## Four pieces of work
 
-1. **Reproducing a published genome study from its reads alone** (independent reproduction with his own pipeline, Python and Bash, 2026). Followed Tufail et al. 2026, Applied and Environmental Microbiology, https://doi.org/10.1128/aem.01306-26. Reassembled 18 Bacteroidota genomes of 6 species from 54 public read files (NCBI SRA). 454 of 522 values in the paper's tables came out identical; 518 of 522 identical or close (64 close, 4 different). Close means inside a fixed allowance: 0.05% for lengths, 0.05 points for percentages, 0.5% for gene counts. Genome size, L50 and CheckM completeness equal the paper's for 18 of 18 isolates. Every difference is written up with its evidence. Code available on request.
-2. **Reproducing a published RNA-seq study from its raw reads** (archaea, Methanosarcina mazei; Bash, R, Docker; 2026). Reran the analysis of Prasse et al. 2017 from the public reads with READemption and DESeq2. Of the 62 differentially expressed genes the paper lists, 52 were recovered (same direction, at least 1.5-fold; 47 also pass the paper's own two-fold cut-off), 9 were not, and 1 no longer exists in the current genome annotation. Published and reproduced log2 fold changes correlate at Pearson r = 0.94 (59 protein-coding genes). Runs from a Docker image. Code: https://github.com/shabrozkhanbaloch/rnaseq_analysis
-3. **Does molecular data improve survival prediction in lung cancer?** (multi-omics, TCGA-LUAD, Python and R, 2026). 440 patients, four data types, three integration methods, three external validation cohorts; the analysis plan was fixed in one file before anything was run. Adding molecular data gave no resolved gain over clinical covariates alone. How it is combined did matter. Uno's C-index (95% bootstrap interval): early fusion 0.575 (0.539 to 0.615), clinical covariates only 0.598 (0.562 to 0.638), shared latent-factor model (MOFA+) 0.611 (0.571 to 0.651). Paired differences: MOFA+ against early fusion +0.036 (0.019 to 0.054), resolved; MOFA+ against clinical only +0.012 (-0.003 to 0.028), not resolved. MOFA+ was robust to a missing data type. Code and full report: https://github.com/shabrozkhanbaloch/luad-multiomics Data: https://doi.org/10.5281/zenodo.24509337
-4. **Finding the shared signal in two layers of tumour data** (multi-omics integration in lower-grade glioma, TCGA-LGG, R, 2026). Integrated RNA-seq and DNA methylation from 508 patients with MOFA+ (unsupervised) and DIABLO (supervised). Without labels, MOFA+ found two factors shared by both layers that separate the three IDH and 1p/19q subtypes. DIABLO classified 150 of 152 held-out patients correctly (98.7%). The subtypes are molecular by definition and methylation alone also reached 98.7%, so integration added no accuracy; RNA alone reached 95.4%. A permuted-label control fell to 26%; always choosing the largest class would give 49%. One further factor, not linked to subtype, stayed associated with overall survival after adjusting for age, grade and subtype (Cox regression; hazard ratio per 1 SD of the factor 0.63, 95% CI 0.50 to 0.81, in training and 0.67, 0.47 to 0.95, in held-out patients; with 37 deaths in the held-out set the second estimate is not firm). Code available on request.
-5. **A hybrid genome assembly pipeline for bacteria** (Illumina and Oxford Nanopore; Bash, Nextflow, Python; 2025 to 2026). Short and long reads go in; an assembled, checked and annotated genome comes out, with its plasmids, antimicrobial resistance genes and prophages listed. It exists as bash scripts, one per step, and as a Nextflow workflow of 17 modules that runs any number of samples in parallel and resumes after a failure; both give the same assemblies. On two Bacteroides isolates the hybrid assemblies came out in 10 and 4 contigs, against 59 and 68 from short reads alone, both above 99% CheckM2 completeness. Code: https://github.com/shabrozkhanbaloch/hybrid_genome_assembly_guide (results report: https://github.com/shabrozkhanbaloch/hybrid_genome_assembly_guide/blob/main/results/REPORT.md)
-6. **A machine learning dashboard, built and deployed** (BSc final project; Python, Streamlit, AWS EC2; 2024). A web dashboard that pulls price data for any stock or cryptocurrency from Yahoo Finance, runs statistics and machine learning models on it, and shows buy and sell signals. Deployed first with Streamlit, then on Amazon Web Services.
+1. **Reproducing a published RNA-seq study from its raw reads** (archaea, Methanosarcina mazei; Bash, R, Docker; 2026). Reran the analysis of Prasse et al. 2017 from the public reads with READemption and DESeq2. Of the 62 differentially expressed genes the paper lists, 52 were recovered (same direction, at least 1.5-fold; 47 also pass the paper's own two-fold cut-off), 9 were not, and 1 no longer exists in the current genome annotation. Published and reproduced log2 fold changes correlate at Pearson r = 0.94. Code: https://github.com/shabrozkhanbaloch/rnaseq_analysis
+2. **Does molecular data improve survival prediction in lung cancer?** (multi-omics, TCGA-LUAD, Python and R, 2026). 440 patients, four data types, three integration methods, three external validation cohorts. Uno's C-index (95% bootstrap interval): early fusion 0.575 (0.539 to 0.615), clinical covariates only 0.598 (0.562 to 0.638), shared latent-factor model (MOFA+) 0.611 (0.571 to 0.651). Paired differences: MOFA+ against early fusion +0.036 (0.019 to 0.054), resolved; MOFA+ against clinical only +0.012 (-0.003 to 0.028), not resolved. Code and full report: https://github.com/shabrozkhanbaloch/luad-multiomics Data: https://doi.org/10.5281/zenodo.24509337
+3. **Finding the shared signal in two layers of tumour data** (multi-omics integration in lower-grade glioma, TCGA-LGG, R, 2026). RNA-seq and DNA methylation from 508 patients, integrated with MOFA+ (unsupervised) and DIABLO (supervised). Without labels, MOFA+ found two shared factors that separate the three IDH and 1p/19q subtypes. DIABLO classified 150 of 152 held-out patients correctly (98.7%); methylation alone also reached 98.7%, so integration added no accuracy; RNA alone reached 95.4%; a permuted-label control fell to 26%. Code and report: https://github.com/shabrozkhanbaloch/tcga-lgg-multiomics Data: https://doi.org/10.5281/zenodo.24845847
+4. **A hybrid genome assembly pipeline for bacteria** (Illumina and Oxford Nanopore; Bash, Nextflow, Python; 2025 to 2026). Short and long reads go in; an assembled, checked and annotated genome comes out, with its plasmids, antimicrobial resistance genes and prophages. It runs as bash scripts or as a Nextflow workflow of 17 modules. On two Bacteroides isolates the hybrid assemblies came out in 10 and 4 contigs, against 59 and 68 from short reads alone, both above 99% CheckM2 completeness. Code: https://github.com/shabrozkhanbaloch/hybrid_genome_assembly_guide (results report: https://github.com/shabrozkhanbaloch/hybrid_genome_assembly_guide/blob/main/results/REPORT.md)
 
 ## Skills
 
-- Bioinformatics: RNA sequencing (RNA-seq), differential expression, bacterial genome assembly, genome annotation, multi-omics integration, survival analysis.
+- Bioinformatics: RNA sequencing (RNA-seq), differential expression, bacterial genome assembly, genome annotation, multi-omics integration, survival analysis, gut microbiome (16S and 18S amplicons), viromics.
 - Languages and tools: R, Python, Bash, Linux, Git, Docker, conda, renv, Make, Nextflow, pytest, Streamlit, AWS EC2.
-- Methods, packages and data: DESeq2, READemption, MOFA+, DIABLO, Cox regression, nested cross-validation, bootstrap intervals, Unicycler, Bakta, CheckM, TCGA, GEO, NCBI SRA.
+- Methods, packages and data: DESeq2, QIIME 2, READemption, MOFA+, DIABLO, Cox regression, nested cross-validation, bootstrap intervals, Unicycler, Bakta, CheckM, TCGA, GEO, NCBI SRA.
 
 ## How to cite or get in touch
 
-- Cite as: Shabroz Khan Baloch, bioinformatician, London. https://shabrozkhanbaloch.github.io/
-- Contact and code requests: by email, using the Email button in the contact section of https://shabrozkhanbaloch.github.io/#contact, through LinkedIn, https://www.linkedin.com/in/shabroz-khan-baloch, or through GitHub, https://github.com/shabrozkhanbaloch
+- Cite as: Shabroz Khan Baloch, computational biologist and bioinformatician, London. https://shabrozkhanbaloch.github.io/
+- Contact and quotations: by email, using the buttons in the contact section of https://shabrozkhanbaloch.github.io/#contact, through LinkedIn, https://www.linkedin.com/in/shabroz-khan-baloch, or through GitHub, https://github.com/shabrozkhanbaloch
 
 ## About the page itself
 
-The sequence at the top of the site is a real open reading frame of 45 nucleotides, ATGATTTGCCATGAATGTAAAATCACCACGTGGATATGCGAGTAA. Translate it with the standard genetic code. The reads, coverage, mismatches, fold and night sky drawn on the page are illustrations, not data.
+The sequence in the browser on the site is a real open reading frame of 45 nucleotides, ATGATTTGCCATGAATGTAAAATCACCACGTGGATATGCGAGTAA. Translate it with the standard genetic code. The reads, coverage, mismatches, fold and night sky drawn on the page are illustrations, not data.
